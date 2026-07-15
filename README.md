@@ -102,12 +102,16 @@ public/
   favicon.svg, robots.txt, sitemap.xml
 ```
 
-## Placeholder assets — need to be replaced before launch
+## Brand assets
 
-1. **Logo/icon** (`src/components/layout/Logomark.tsx`, `public/favicon.svg`)
-   No Perscivo icon file was included in the brief. Built a simple placeholder
-   mark (converging signal lines → a point) in the brand accent color that
-   works at favicon size. Replace both files with the real icon.
+1. **Logo/icon** — done. `public/logo-icon.png` is the real Perscivo icon
+   (replacing the earlier placeholder mark). It's used for the header/footer
+   logomark (`src/components/layout/Logomark.tsx`) and generated into
+   `favicon.ico`, `favicon-16.png`, `favicon-32.png`, and
+   `apple-touch-icon.png` in `public/`. `public/og-image.png` (social share
+   preview) was also generated from it. If the icon ever changes, regenerate
+   all of these from the new source file — they're flat exports, not
+   dynamically derived.
 
 2. **Screenshots** (`public/screenshots/*.png`)
    No real screenshots were supplied. The Screenshots section references 4
@@ -118,18 +122,13 @@ public/
    `public/screenshots/` using the exact filenames already referenced in
    `site.config.ts`, or update the filenames there.
 
-3. **OG image** (`public/og-image.png`, referenced in `index.html`)
-   Not created — add a 1200×630 social preview image.
-
-4. **Testimonials** (`site.config.ts` → `testimonials`)
+3. **Testimonials** (`site.config.ts` → `testimonials`)
    Placeholder quotes, initials only. Replace with real, permissioned
    quotes and names before launch — using unverified/fabricated testimonials
    in production is a legal and trust risk, not just a copy problem.
 
 ## Assumptions made (confirm or correct)
 
-- **No brand icon was supplied** despite the brief referencing one — built a
-  placeholder (see above).
 - **Sign In page is a gateway, not a real auth implementation.** The brief's
   "Sign In / Web App" page links out to `VITE_WEB_APP_URL` (your actual
   Perscivo web app, e.g. the TanStack Start app) rather than implementing
